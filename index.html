@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Score System — by Rashika</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0e0e0e;
+    --off-white: #f5f3ef;
+    --muted: #9b9589;
+    --accent: #c8a96e;
+    --card-bg: #1a1a1a;
+    --card-border: #2a2a2a;
+    --pass: #7eb89a;
+    --fail: #c97a6e;
+  }
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 0 80px;
+  }
+  .hero {
+    padding: 64px 24px 48px;
+    max-width: 680px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .follow-bar {
+    background: #1a1a1a;
+    border-bottom: 1px solid var(--card-border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .follow-bar-text { font-size: 13px; color: var(--muted); }
+  .follow-bar-text strong { color: var(--off-white); font-weight: 500; }
+  .follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #0e0e0e;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 100px;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .follow-btn:hover { opacity: 0.85; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(30px, 7vw, 50px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.65;
+  }
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .section { padding: 48px 0 0; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.65;
+  }
+  .mechanic {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .mechanic-flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .flow-step {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--off-white);
+    white-space: nowrap;
+  }
+  .flow-arrow { color: var(--accent); font-size: 16px; font-weight: 700; }
+  .mechanic p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .tiers { display: flex; flex-direction: column; gap: 12px; }
+  .tier-card {
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    background: var(--card-bg);
+  }
+  .tier-header {
+    padding: 18px 24px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tier-score {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .tier-score span { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .tier-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    text-align: right;
+  }
+  .tier-who { font-size: 12px; color: var(--muted); text-align: right; }
+  .tier-stats {
+    padding: 0 24px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--off-white);
+  }
+  .stat-value.pass { color: var(--pass); }
+  .stat-value.fail { color: var(--fail); }
+  .highlight {
+    background: linear-gradient(135deg, #1e1a14, #1a1e1a);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 28px;
+  }
+  .highlight-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .highlight p { font-size: 14px; color: var(--off-white); line-height: 1.7; }
+  .highlight p strong { color: var(--accent); font-weight: 600; }
+  .explainer {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .explainer-step {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .explainer-step:last-child { border-bottom: none; padding-bottom: 0; }
+  .explainer-step:first-child { padding-top: 0; }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+  .step-text { font-size: 14px; color: var(--off-white); line-height: 1.65; }
+  .step-text strong { color: var(--accent); font-weight: 500; }
+  .footer {
+    max-width: 680px;
+    margin: 60px auto 0;
+    padding: 32px 24px;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-by { font-size: 13px; color: var(--muted); }
+  .footer-by strong { color: var(--off-white); font-weight: 500; }
+  .footer-handle {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<div class="follow-bar">
+  <span class="follow-bar-text">follow <strong>Rashika</strong> for more breakdowns like this</span>
+  <a class="follow-btn" href="https://instagram.com/raashikaaaaaa" target="_blank">↗ Follow on Instagram</a>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Instagram Distribution System</div>
+  <h1>Your account has a <span>secret score.</span> Here's how it works.</h1>
+  <p class="hero-sub">Instagram silently scores every account 1–10. that score decides how many people even see your next post in the first hour. most creators have no idea this exists.</p>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <div class="section-label">The Mechanic</div>
+    <h2>How IG decides your reach</h2>
+    <p class="section-intro">every time you post to feed, instagram runs a quiet test. the size of that test is decided entirely by your score.</p>
+    <div class="mechanic">
+      <div class="mechanic-flow">
+        <div class="flow-step">Your Score</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Test Pool Size</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Retention Check</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Reach or Cap</div>
+      </div>
+      <p>your score sets how many people see your post in hour 1. those people either watch past 3 seconds or they don't. pass the threshold and your reach expands. fail and your post flatlines exactly where it is.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Score Tiers</div>
+    <h2>Where does your account sit?</h2>
+    <p class="section-intro">look at your last 10 feed posts and take the average views. match it to a tier. that's roughly your score right now.</p>
+
+    <div class="tiers">
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-score">1–2 <span>/10</span></div>
+          <div><div class="tier-name">Probation</div><div class="tier-who">new or shadowbanned accounts</div></div>
+        </div>
+        <div class="tier-stats">
+          <div class="stat"><div class="stat-label">Hour-1 Pool</div><div class="stat-value">50–200 people</div></div>
+          <div class="stat"><div class="stat-label">Retention to Pass</div><div class="stat-value">40% watch 3s+</div></div>
+          <div class="stat"><div class="stat-label">Views if Pass</div><div class="stat-value pass">100–300</div></div>
+          <div class="stat"><div class="stat-label">Views if Fail</div><div class="stat-value fail">dies at 100–300</div></div>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-score">3–4 <span>/10</span></div>
+          <div><div class="tier-name">Small Test</div><div class="tier-who">most accounts stuck under 1k views</div></div>
+        </div>
+        <div class="tier-stats">
+          <div class="stat"><div class="stat-label">Hour-1 Pool</div><div class="stat-value">200–400 people</div></div>
+          <div class="stat"><div class="stat-label">Retention to Pass</div><div class="stat-value">45–50% watch 3s+</div></div>
+          <div class="stat"><div class="stat-label">Views if Pass</div><div class="stat-value pass">600–1k</div></div>
+          <div class="stat"><div class="stat-label">Views if Fail</div><div class="stat-value fail">capped at 400–500</div></div>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-score">5–6 <span>/10</span></div>
+          <div><div class="tier-name">Average Creator</div><div class="tier-who">60% of active creators live here</div></div>
+        </div>
+        <div class="tier-stats">
+          <div class="stat"><div class="stat-label">Hour-1 Pool</div><div class="stat-value">400–1.2k people</div></div>
+          <div class="stat"><div class="stat-label">Retention to Pass</div><div class="stat-value">55–60% watch 3s+</div></div>
+          <div class="stat"><div class="stat-label">Views if Pass</div><div class="stat-value pass">1.5k–4k</div></div>
+          <div class="stat"><div class="stat-label">Views if Fail</div><div class="stat-value fail">capped at 2k</div></div>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-score">7–8 <span>/10</span></div>
+          <div><div class="tier-name">High Trust</div><div class="tier-who">~15% of creators, 500–2k followers/month</div></div>
+        </div>
+        <div class="tier-stats">
+          <div class="stat"><div class="stat-label">Hour-1 Pool</div><div class="stat-value">1.2k–4k people</div></div>
+          <div class="stat"><div class="stat-label">Retention to Pass</div><div class="stat-value">65–70% watch 3s+</div></div>
+          <div class="stat"><div class="stat-label">Views if Pass</div><div class="stat-value pass">5k–30k</div></div>
+          <div class="stat"><div class="stat-label">Views if Fail</div><div class="stat-value fail">capped at 5k</div></div>
+        </div>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-score">9–10 <span>/10</span></div>
+          <div><div class="tier-name">Top 1%</div><div class="tier-who">one post can 10x the account</div></div>
+        </div>
+        <div class="tier-stats">
+          <div class="stat"><div class="stat-label">Hour-1 Pool</div><div class="stat-value">5k–15k people</div></div>
+          <div class="stat"><div class="stat-label">Retention to Pass</div><div class="stat-value">75%+ watch 3s+</div></div>
+          <div class="stat"><div class="stat-label">Views if Pass</div><div class="stat-value pass">50k–500k+</div></div>
+          <div class="stat"><div class="stat-label">Views if Fail</div><div class="stat-value fail">wasted potential</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <div class="highlight-label">The critical jump</div>
+      <p>the jump that changes everything is <strong>7 → 8.</strong> at 7/10 your ceiling is 5k views even if you pass. at 8/10 that ceiling becomes 30k. same content, completely different game. and past score 6, <strong>30–40% of your test pool is strangers</strong> — meaning IG is actively trying to grow you.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Hour-1 Test</div>
+    <h2>What happens after you post</h2>
+    <p class="section-intro">instagram decides 80% of your post's reach in the first 60 minutes. here's exactly how.</p>
+    <div class="explainer">
+      <div class="explainer-step">
+        <div class="step-num">1</div>
+        <div class="step-text">you post to feed. IG picks a test pool based on your current score and shows your reel to that many people in the first hour.</div>
+      </div>
+      <div class="explainer-step">
+        <div class="step-num">2</div>
+        <div class="step-text">IG watches two numbers — <strong>% who watched past 3 seconds</strong> and <strong>% who took an action</strong> (save, share, comment, profile tap). you need to pass both.</div>
+      </div>
+      <div class="explainer-step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>pass both →</strong> pool expands every hour. post keeps getting pushed to more people.</div>
+      </div>
+      <div class="explainer-step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>fail either →</strong> post flatlines exactly where it is. score takes a hit. your next post starts with a smaller pool.</div>
+      </div>
+      <div class="explainer-step">
+        <div class="step-num">5</div>
+        <div class="step-text">score updates every 24–48hrs based on your last 10–15 feed posts. <strong>3 flops in a week = drop a full tier. 3 bangers in a row = move up one.</strong></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-by">made by <strong>Rashika</strong> — part of the score system series</div>
+  <a class="footer-handle" href="https://instagram.com/raashikaaaaaa" target="_blank">@raashikaaaaaa</a>
+</div>
+
+</body>
+</html>
